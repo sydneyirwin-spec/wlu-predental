@@ -69,7 +69,7 @@ const PAGES = [
 // ===== Your Path planner =====
 // Answers and checkmarks are saved in this browser only (localStorage), never sent anywhere.
 const PLAN_KEY = 'wlPredentalPlan';
-const PLAN_QUESTIONS = ['year', 'prereqs', 'shadow', 'service', 'dat', 'va', 'applied'];
+const PLAN_QUESTIONS = ['year', 'prereqs', 'shadow', 'service', 'dat', 'va', 'applied', 'gapplan'];
 const loadSaved = () => { try { return JSON.parse(localStorage.getItem(PLAN_KEY)) || null; } catch { return null; } };
 const savePlan = data => { try { localStorage.setItem(PLAN_KEY, JSON.stringify(data)); } catch {} };
 
@@ -78,6 +78,8 @@ function buildPlan(e, fromSaved = false) {
   const val = name => (document.querySelector(`input[name="${name}"]:checked`) || {}).value;
   const year = val('year'), prereqs = val('prereqs'), shadow = val('shadow'), dat = val('dat'), va = val('va'), service = val('service'), applied = val('applied');
   const y = year === 'gap' ? 5 : Number(year);
+  // Gap-year plans only matter for students who aren't already in one.
+  const gapPlan = y === 5 ? null : val('gapplan');
   const tasks = [];
   const add = (text, why, urgent = false, link = null) => tasks.push({ text, why, urgent, link });
 
@@ -111,20 +113,35 @@ function buildPlan(e, fromSaved = false) {
 
   // DAT
   if (y >= 2 && dat === 'no') {
-    add(y >= 3 ? 'Start DAT prep and pick a test date' : 'Plan when you\'ll take the DAT', 'Most people study for about 3 months, and you can only retake it after 60 days.', y >= 3, 'apply.html');
+    add(y >= 3 ? 'Start DAT prep and pick a test date' : 'Plan when you\'ll take the DAT', 'Most people study for about 3 months, and you can only retake it after 60 days.', y >= 4 || (y === 3 && gapPlan !== 'yes'), 'apply.html');
   }
   if (dat === 'studying') add('Use full-length practice tests (e.g. DAT Bootcamp)', 'Practicing the full test is what members said helped most.', y >= 3, 'apply.html');
   if (dat === 'taken' && applied !== 'yes') add('Compare your DAT score to your schools\' averages', 'BoosterPrep has admissions data for every school. If you decide to retake, you have to wait 60 days between attempts.', false, 'apply.html');
 
+  // Gap-year plans
+  if (y <= 2 && gapPlan === 'yes') add('Keep your gap year in mind as you plan', 'Knowing early lets you plan it around a weak spot, like grades, the DAT, hours, or service.', false, 'gapyear.html');
+  if (y >= 3 && y <= 4 && applied !== 'yes' && gapPlan === 'unsure') add('Talk with Brittany Carr about whether a gap year makes sense for you', 'Elrod Commons 306 · bcarr@wlu.edu. A gap year with a clear purpose strengthens an application, so decide what yours would be for.', y === 3, 'gapyear.html');
+
   // Application
+  const juniorWithGap = y === 3 && gapPlan === 'yes';
   const applyingNext = y === 3 || (y >= 4 && applied !== 'yes');
   if (applyingNext) {
-    add('Ask for letters of recommendation', 'Give your writers at least a month, plus your résumé.', false, 'apply.html');
+    if (juniorWithGap) {
+      add('Ask professors for letters while they know you well', 'Even if you apply after graduating, ask while your classes with them are fresh. Give writers at least a month, plus your résumé.', false, 'apply.html');
+      add('Plan to apply the summer after you graduate', 'AADSAS opens in early May and you can submit in early June. With a gap year, that\'s the summer after senior year, which gives you senior year to strengthen your application.', false, 'apply.html');
+      add('Pick a gap-year plan that fixes a weak spot', 'Grades, DAT, hours, or service: choose the option that helps most.', false, 'gapyear.html');
+    } else {
+      add('Ask for letters of recommendation', 'Give your writers at least a month, plus your résumé.', false, 'apply.html');
+      add(y === 4 ? 'Submit AADSAS early, in early June after you graduate' : 'Submit AADSAS early, in early June',
+          'It opens in early May. Schools accept people on a rolling basis, so earlier is better.', !(y === 3 && gapPlan === 'unsure'), 'apply.html');
+    }
     add('Draft your personal statement (4,500 characters)', 'Explain who you are and why you want to be a dentist.', false, 'apply.html');
-    add('Submit AADSAS early, in early June', 'It opens in early May. Schools accept people on a rolling basis, so earlier is better.', true, 'apply.html');
     add('Budget for application costs', 'The DAT, AADSAS, and secondary fees add up. See if you qualify for the DAT fee waiver or ADEA\'s Fee Assistance Program.', false, 'money.html');
   }
-  if (y >= 4 && applied !== 'yes') add('Use the time before you apply well', 'Most people who apply after senior year spend a gap year working or studying. Pick something that makes your application stronger.', false, 'gapyear.html');
+  if (y >= 4 && applied !== 'yes') {
+    if (gapPlan === 'yes') add('Line up your gap-year job or program', 'Pick something that makes your application stronger, like dental assisting, a post-bacc, research, or service.', true, 'gapyear.html');
+    else if (y === 4) add('Use the time before you apply well', 'Most people who apply after senior year spend a gap year working or studying. Pick something that makes your application stronger.', false, 'gapyear.html');
+  }
   if (applied === 'yes') {
     add('Turn secondaries around fast', 'Rolling admissions reward speed.', true, 'apply.html');
     add('Do a mock interview with the club or Career & Professional Development', 'Practice both traditional and MMI-style questions.');
@@ -176,6 +193,9 @@ function buildPlan(e, fromSaved = false) {
 // On the planner page: bring back a saved plan, and wire up the "clear" button.
 (function () {
   if (!document.querySelector('form.planner')) return;
+  const gapQ = document.getElementById('gapQuestion');
+  const syncGapQ = () => { if (gapQ) gapQ.style.display = document.getElementById('y5').checked ? 'none' : ''; };
+  document.querySelectorAll('input[name="year"]').forEach(i => i.addEventListener('change', syncGapQ));
   const saved = loadSaved();
   if (saved && saved.answers) {
     Object.entries(saved.answers).forEach(([q, v]) => {
@@ -184,10 +204,12 @@ function buildPlan(e, fromSaved = false) {
     });
     buildPlan(null, true);
   }
+  syncGapQ();
   const clear = document.getElementById('clearPlan');
   if (clear) clear.addEventListener('click', () => {
     try { localStorage.removeItem(PLAN_KEY); } catch {}
     document.querySelector('form.planner').reset();
+    syncGapQ();
     document.getElementById('results').style.display = 'none';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
