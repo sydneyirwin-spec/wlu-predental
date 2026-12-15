@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Path · W&amp;L Pre-Dental</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hero page-hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <span class="float f1">🧭</span>
+  <span class="eyebrow">YOUR PATH</span>
+  <h1>Build your <span class="pop">game plan</span></h1>
+  <p>Answer 6 quick questions to get a checklist for where you are right now.</p>
+</div>
+
+<main>
+  <section>
+    <div class="container" style="max-width:860px">
+      <form class="planner" onsubmit="buildPlan(event)">
+
+        <div class="q"><span class="q-label">1. Where are you?</span>
+          <div class="chips">
+            <input type="radio" name="year" id="y1" value="1" checked><label for="y1">First-year</label>
+            <input type="radio" name="year" id="y2" value="2"><label for="y2">Sophomore</label>
+            <input type="radio" name="year" id="y3" value="3"><label for="y3">Junior</label>
+            <input type="radio" name="year" id="y4" value="4"><label for="y4">Senior</label>
+            <input type="radio" name="year" id="y5" value="gap"><label for="y5">Gap year</label>
+          </div>
+        </div>
+
+        <div class="q"><span class="q-label">2. Science courses done?</span>
+          <div class="chips">
+            <input type="radio" name="prereqs" id="p1" value="none" checked><label for="p1">Just starting</label>
+            <input type="radio" name="prereqs" id="p2" value="some"><label for="p2">Bio + Gen Chem</label>
+            <input type="radio" name="prereqs" id="p3" value="most"><label for="p3">+ Orgo</label>
+            <input type="radio" name="prereqs" id="p4" value="all"><label for="p4">+ Physics (all core done)</label>
+          </div>
+        </div>
+
+        <div class="q"><span class="q-label">3. Dental shadowing hours?</span>
+          <div class="chips">
+            <input type="radio" name="shadow" id="s1" value="0" checked><label for="s1">0</label>
+            <input type="radio" name="shadow" id="s2" value="low"><label for="s2">1–49</label>
+            <input type="radio" name="shadow" id="s3" value="mid"><label for="s3">50–99</label>
+            <input type="radio" name="shadow" id="s4" value="high"><label for="s4">100+</label>
+          </div>
+        </div>
+
+        <div class="q"><span class="q-label">4. Doing regular volunteer work?</span>
+          <div class="chips">
+            <input type="radio" name="service" id="v1" value="none" checked><label for="v1">Not yet</label>
+            <input type="radio" name="service" id="v2" value="yes"><label for="v2">Yes</label>
+          </div>
+        </div>
+
+        <div class="q"><span class="q-label">5. DAT status?</span>
+          <div class="chips">
+            <input type="radio" name="dat" id="d1" value="no" checked><label for="d1">Haven't started</label>
+            <input type="radio" name="dat" id="d2" value="studying"><label for="d2">Studying</label>
+            <input type="radio" name="dat" id="d3" value="taken"><label for="d3">Taken</label>
+          </div>
+        </div>
+
+        <div class="q"><span class="q-label">6. Virginia resident?</span>
+          <div class="chips">
+            <input type="radio" name="va" id="r1" value="yes" checked><label for="r1">Yes</label>
+            <input type="radio" name="va" id="r2" value="no"><label for="r2">No</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn coral">Show my checklist ✨</button>
+      </form>
+
+      <div id="results">
+        <h2 id="resultsTitle"></h2>
+        <div style="display:flex;justify-content:space-between;color:var(--muted);font-weight:600"><span>Progress</span><span id="doneCount"></span></div>
+        <div class="progress"><div></div></div>
+        <div id="taskList"></div>
+        <div class="callout info"><span class="ci">💡</span><p>This is a general guide, not official advising. Check your plan with W&amp;L's pre-health advisor and confirm each school's requirements on its own website.</p></div>
+      </div>
+
+      <div id="next-up"></div>
+    </div>
+  </section>
+</main>
+
+<script src="site.js"></script>
+</body>
+</html>
