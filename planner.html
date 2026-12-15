@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Your Path · W&amp;L Pre-Dental</title>
+<meta name="description" content="Answer 7 quick questions to get a checklist for where you are right now.">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="W&amp;L Pre-Dental Club">
+<meta property="og:title" content="Your Path · W&amp;L Pre-Dental">
+<meta property="og:description" content="Answer 7 quick questions to get a checklist for where you are right now.">
+<meta property="og:url" content="https://sydneyirwin-spec.github.io/wlu-predental/planner.html">
+<meta property="og:image" content="https://sydneyirwin-spec.github.io/wlu-predental/images/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="W&amp;L Pre-Dental Club logo: a tooth framing the Colonnade">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,7 +26,7 @@
   <span class="float f1">🧭</span>
   <span class="eyebrow">YOUR PATH</span>
   <h1>Build your <span class="pop">game plan</span></h1>
-  <p>Answer 6 quick questions to get a checklist for where you are right now.</p>
+  <p>Answer 7 quick questions to get a checklist for where you are right now.</p>
 </div>
 
 <main>
@@ -71,6 +84,13 @@
           </div>
         </div>
 
+        <div class="q"><span class="q-label">7. Already applied through AADSAS?</span>
+          <div class="chips">
+            <input type="radio" name="applied" id="a1" value="no" checked><label for="a1">Not yet</label>
+            <input type="radio" name="applied" id="a2" value="yes"><label for="a2">Yes</label>
+          </div>
+        </div>
+
         <button type="submit" class="btn coral">Show my checklist ✨</button>
       </form>
 
@@ -79,6 +99,7 @@
         <div style="display:flex;justify-content:space-between;color:var(--muted);font-weight:600"><span>Progress</span><span id="doneCount"></span></div>
         <div class="progress"><div></div></div>
         <div id="taskList"></div>
+        <p style="color:var(--muted);font-size:.9rem;margin-top:1rem">💾 Your answers and checkmarks save automatically in this browser, so you can come back any time. They aren't sent anywhere. <button type="button" id="clearPlan" style="background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0">Clear my saved plan</button></p>
         <div class="callout info"><span class="ci">💡</span><p>This is a general guide, not official advising. Check your plan with W&amp;L's pre-health advisor and confirm each school's requirements on its own website.</p></div>
       </div>
 

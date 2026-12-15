@@ -1,4 +1,4 @@
-// ===== W&L Pre-Dental Society: shared header, footer, and page behavior =====
+// ===== W&L Pre-Dental Club: shared header, footer, and page behavior =====
 // Edit PAGES to add, remove, or rename pages. The nav and next/prev links update everywhere.
 const PAGES = [
   { file: 'index.html',      label: 'Home' },
@@ -45,7 +45,7 @@ const PAGES = [
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
   footer.innerHTML = `
-    <div>🦷 <strong>W&amp;L Pre-Dental Society</strong> · Washington and Lee University · Lexington, VA</div>
+    <div>🦷 <strong>W&amp;L Pre-Dental Club</strong> · Washington and Lee University · Lexington, VA</div>
     <div style="margin-top:.5rem">
       <a href="https://www.adea.org/" target="_blank" rel="noopener">ADEA</a> ·
       <a href="https://www.ada.org/education/testing/dental-admission-test" target="_blank" rel="noopener">DAT</a> ·
@@ -67,10 +67,16 @@ const PAGES = [
 })();
 
 // ===== Your Path planner =====
-function buildPlan(e) {
-  e.preventDefault();
+// Answers and checkmarks are saved in this browser only (localStorage), never sent anywhere.
+const PLAN_KEY = 'wlPredentalPlan';
+const PLAN_QUESTIONS = ['year', 'prereqs', 'shadow', 'service', 'dat', 'va', 'applied'];
+const loadSaved = () => { try { return JSON.parse(localStorage.getItem(PLAN_KEY)) || null; } catch { return null; } };
+const savePlan = data => { try { localStorage.setItem(PLAN_KEY, JSON.stringify(data)); } catch {} };
+
+function buildPlan(e, fromSaved = false) {
+  if (e) e.preventDefault();
   const val = name => (document.querySelector(`input[name="${name}"]:checked`) || {}).value;
-  const year = val('year'), prereqs = val('prereqs'), shadow = val('shadow'), dat = val('dat'), va = val('va'), service = val('service');
+  const year = val('year'), prereqs = val('prereqs'), shadow = val('shadow'), dat = val('dat'), va = val('va'), service = val('service'), applied = val('applied');
   const y = year === 'gap' ? 5 : Number(year);
   const tasks = [];
   const add = (text, why, urgent = false, link = null) => tasks.push({ text, why, urgent, link });
@@ -89,6 +95,7 @@ function buildPlan(e) {
     add('Consider Biochem I (CHEM 3413)', 'Some schools require it, so check your list.', false, 'courses.html');
   } else {
     add('Look at recommended extras: Anatomy & Physiology (BIOL 2600), Microbiology (BIOL 3200), stats, psych or soc', 'These can make you stronger and some schools require them.', false, 'courses.html');
+    if (applied !== 'yes') add('Check whether your schools require Biochem I (CHEM 3413)', 'It isn\'t part of the core four, but some schools require it. Take it before you apply if yours do.', false, 'courses.html');
   }
 
   // Shadowing
@@ -104,20 +111,24 @@ function buildPlan(e) {
 
   // DAT
   if (y >= 2 && dat === 'no') {
-    add(y >= 3 ? 'Start DAT prep and pick a test date' : 'Plan when you\'ll take the DAT', 'Most people study for about 3 months, and you can only retake it after 90 days.', y >= 3, 'apply.html');
+    add(y >= 3 ? 'Start DAT prep and pick a test date' : 'Plan when you\'ll take the DAT', 'Most people study for about 3 months, and you can only retake it after 60 days.', y >= 3, 'apply.html');
   }
   if (dat === 'studying') add('Use full-length practice tests (e.g. DAT Bootcamp)', 'Practicing the full test is what members said helped most.', y >= 3, 'apply.html');
+  if (dat === 'taken' && applied !== 'yes') add('Compare your DAT score to your schools\' averages', 'BoosterPrep has admissions data for every school. If you decide to retake, you have to wait 60 days between attempts.', false, 'apply.html');
 
   // Application
-  if (y === 3) {
+  const applyingNext = y === 3 || (y >= 4 && applied !== 'yes');
+  if (applyingNext) {
     add('Ask for letters of recommendation', 'Give your writers at least a month, plus your résumé.', false, 'apply.html');
     add('Draft your personal statement (4,500 characters)', 'Explain who you are and why you want to be a dentist.', false, 'apply.html');
     add('Submit AADSAS early, in early June', 'It opens in early May. Schools accept people on a rolling basis, so earlier is better.', true, 'apply.html');
+    add('Budget for application costs', 'The DAT, AADSAS, and secondary fees add up. See if you qualify for the DAT fee waiver or ADEA\'s Fee Assistance Program.', false, 'money.html');
   }
-  if (y >= 4) {
+  if (y >= 4 && applied !== 'yes') add('Use the time before you apply well', 'Most people who apply after senior year spend a gap year working or studying. Pick something that makes your application stronger.', false, 'gapyear.html');
+  if (applied === 'yes') {
     add('Turn secondaries around fast', 'Rolling admissions reward speed.', true, 'apply.html');
     add('Do a mock interview with the club or Career & Professional Development', 'Practice both traditional and MMI-style questions.');
-    add('Look into scholarships like NHSC and HPSP', 'Some deadlines come before you\'ve been accepted.', false, 'money.html');
+    add('Look into service scholarships like NHSC and HPSP', 'Some deadlines come before you\'ve been accepted.', false, 'money.html');
     add('Have a plan B ready', 'A strong gap year can make your next application stronger.', false, 'gapyear.html');
   }
   if (y === 5) add('Make your gap year count', 'Pick something that fixes a weak spot in your application, like grades, DAT, hours, or service.', true, 'gapyear.html');
@@ -130,9 +141,13 @@ function buildPlan(e) {
   const names = { 1: 'First-year', 2: 'Sophomore', 3: 'Junior', 4: 'Senior', 5: 'Gap year' };
   document.getElementById('resultsTitle').textContent = `Your ${names[y]} game plan`;
   const list = document.getElementById('taskList');
+  // Keep checkmarks by task text, so changing an answer doesn't wipe tasks that are still on the list.
+  const saved = loadSaved() || {};
+  const checked = new Set(saved.checked || []);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   list.innerHTML = tasks.map(t => `
     <label class="task ${t.urgent ? 'urgent' : ''}">
-      <input type="checkbox">
+      <input type="checkbox" data-key="${esc(t.text)}" ${checked.has(t.text) ? 'checked' : ''}>
       <span>${t.urgent ? '<span class="tag">Do this soon</span><br>' : ''}<strong>${t.text}</strong>
         <small>${t.why}${t.link ? ` <a href="${t.link}">Learn more →</a>` : ''}</small></span>
     </label>`).join('');
@@ -145,11 +160,35 @@ function buildPlan(e) {
     bar.style.width = (done / boxes.length * 100) + '%';
     count.textContent = `${done} of ${boxes.length} done`;
     boxes.forEach(b => b.closest('.task').classList.toggle('done', b.checked));
+    savePlan({
+      answers: Object.fromEntries(PLAN_QUESTIONS.map(q => [q, val(q)])),
+      checked: [...boxes].filter(b => b.checked).map(b => b.dataset.key),
+    });
   };
   list.querySelectorAll('input').forEach(b => b.addEventListener('change', update));
   update();
 
   const r = document.getElementById('results');
   r.style.display = 'block';
-  r.scrollIntoView({ behavior: 'smooth' });
+  if (!fromSaved) r.scrollIntoView({ behavior: 'smooth' });
 }
+
+// On the planner page: bring back a saved plan, and wire up the "clear" button.
+(function () {
+  if (!document.querySelector('form.planner')) return;
+  const saved = loadSaved();
+  if (saved && saved.answers) {
+    Object.entries(saved.answers).forEach(([q, v]) => {
+      const input = [...document.querySelectorAll(`input[name="${q}"]`)].find(i => i.value === v);
+      if (input) input.checked = true;
+    });
+    buildPlan(null, true);
+  }
+  const clear = document.getElementById('clearPlan');
+  if (clear) clear.addEventListener('click', () => {
+    try { localStorage.removeItem(PLAN_KEY); } catch {}
+    document.querySelector('form.planner').reset();
+    document.getElementById('results').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
