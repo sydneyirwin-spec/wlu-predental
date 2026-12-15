@@ -21,7 +21,7 @@ const PAGES = [
   header.className = 'site-header';
   header.innerHTML = `
     <div class="nav-wrap">
-      <a class="logo" href="index.html"><span class="logo-badge">🦷</span> W&amp;L Pre-Dental</a>
+      <a class="logo" href="index.html"><img class="logo-img" src="images/logo-header.png" alt="" width="42" height="42"> W&amp;L Pre-Dental</a>
       <button class="menu-btn" aria-label="Open menu">☰</button>
       <nav class="nav-links">
         ${PAGES.map(p => `<a href="${p.file}" class="${p.file === PAGES[idx].file ? 'active' : ''}">${p.label}</a>`).join('')}

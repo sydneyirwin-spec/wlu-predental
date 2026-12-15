@@ -1,4 +1,4 @@
-/* ===== W&L Pre-Dental Society — shared styles ===== */
+/* ===== W&L Pre-Dental Club — shared styles ===== */
 :root {
   --ink: #16163f;
   --aqua: #00c2c7;
@@ -35,11 +35,7 @@ a { color: var(--violet); }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
 }
 .logo { display: flex; align-items: center; gap: .55rem; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.1rem; }
-.logo-badge {
-  width: 38px; height: 38px; border-radius: 12px;
-  background: linear-gradient(135deg, var(--aqua), var(--violet));
-  display: grid; place-items: center; font-size: 1.3rem;
-}
+.logo-img { width: 42px; height: 42px; border-radius: 50%; display: block; flex-shrink: 0; }
 .nav-links { display: flex; flex-wrap: wrap; gap: .3rem; }
 .nav-links a {
   color: #d8d8f0; text-decoration: none; font-weight: 600; font-size: .92rem;
