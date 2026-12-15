@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Hours · W&amp;L Pre-Dental</title>
+<meta name="description" content="Log your shadowing, service, and clinical hours with notes, see your totals, and download your log for AADSAS.">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="W&amp;L Pre-Dental Club">
+<meta property="og:title" content="My Hours · W&amp;L Pre-Dental">
+<meta property="og:description" content="Log your shadowing, service, and clinical hours with notes, see your totals, and download your log for AADSAS.">
+<meta property="og:url" content="https://sydneyirwin-spec.github.io/wlu-predental/hours.html">
+<meta property="og:image" content="https://sydneyirwin-spec.github.io/wlu-predental/images/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="W&amp;L Pre-Dental Club logo: a tooth framing the Colonnade">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hero page-hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <span class="eyebrow">MY HOURS</span>
+  <h1>Track every <span class="pop">hour</span></h1>
+  <p>Log your shadowing, service, and clinical hours with notes, see your totals, and download your log for AADSAS.</p>
+</div>
+
+<main>
+  <section>
+    <div class="container" style="max-width:980px">
+
+      <div class="stats hours-totals" id="totals"></div>
+
+      <form class="planner hours-form" id="hoursForm" autocomplete="off">
+        <h2 style="margin-top:0" id="formTitle">Add hours</h2>
+        <div class="hf-grid">
+          <label>Date<input type="date" name="date" required></label>
+          <label>Type
+            <select name="type" required>
+              <option value="Shadowing">Shadowing</option>
+              <option value="Dental service">Dental service</option>
+              <option value="Other service">Other service</option>
+              <option value="Clinical">Clinical (non-dental)</option>
+            </select></label>
+          <label class="hf-specialty">Specialty
+            <select name="specialty">
+              <option>General dentistry</option><option>Oral &amp; maxillofacial surgery</option><option>Orthodontics</option>
+              <option>Pediatric dentistry</option><option>Endodontics</option><option>Periodontics</option>
+              <option>Prosthodontics</option><option>Public health dentistry</option><option>Other specialty</option>
+            </select></label>
+          <label>Hours<input type="number" name="hours" min="0.25" max="24" step="0.25" required placeholder="e.g. 4"></label>
+          <label class="hf-wide">Place<input type="text" name="place" required maxlength="120" placeholder="e.g. Hull Dentistry, Lexington"></label>
+          <label class="hf-wide">Supervisor &amp; contact<input type="text" name="supervisor" maxlength="160" placeholder="e.g. Dr. Robert C. Hull, DDS · office phone"></label>
+          <label class="hf-full">Notes
+            <textarea name="notes" rows="4" maxlength="2000" placeholder="What did you see and learn? Procedures, how the dentist talked with patients, what surprised you…"></textarea></label>
+        </div>
+        <div class="callout warn" style="margin-top:.5rem"><span class="ci"><svg class="ico" aria-hidden="true"><use href="images/icons.svg#i-alert-triangle"/></svg></span><p><strong>Protect patient privacy.</strong> Never write patient names, ages, or other details that could identify someone. Write about what you learned, not who you saw.</p></div>
+        <div style="margin-top:1.2rem;display:flex;gap:.8rem;flex-wrap:wrap">
+          <button type="submit" class="btn coral" id="saveBtn"><svg class="ico" aria-hidden="true"><use href="images/icons.svg#i-plus"/></svg> Add entry</button>
+          <button type="button" class="btn ghost-dark" id="cancelEdit" hidden>Cancel edit</button>
+        </div>
+      </form>
+
+      <div class="hours-toolbar">
+        <h2 style="margin:0">Your log</h2>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button type="button" class="btn small" id="exportBtn"><svg class="ico" aria-hidden="true"><use href="images/icons.svg#i-download"/></svg> Download log</button>
+          <label class="btn small ghost-dark" for="importFile"><svg class="ico" aria-hidden="true"><use href="images/icons.svg#i-upload"/></svg> Upload log</label>
+          <input type="file" id="importFile" accept=".csv,text/csv" hidden>
+        </div>
+      </div>
+      <p class="muted-note"><svg class="ico" aria-hidden="true"><use href="images/icons.svg#i-device-floppy"/></svg> Your log saves automatically in this browser only. Nothing is sent anywhere. If you switch devices or clear your browser, it's gone, so <strong>download a copy now and then</strong>. You can upload it again anytime.</p>
+      <div id="hoursList"></div>
+
+      <div class="callout tip"><span class="ci"><svg class="ico" aria-hidden="true"><use href="images/icons.svg#i-bulb"/></svg></span><p><strong>Why log now?</strong> AADSAS asks for exact hours, dates, and contact info for each experience, and it's hard to remember them years later. Aim for most shadowing hours in <strong>general dentistry</strong>, plus at least one specialty. See <a href="experience.html">Shadow &amp; Serve</a> for places near Lexington.</p></div>
+
+      <div id="next-up"></div>
+    </div>
+  </section>
+</main>
+
+<script src="site.js"></script>
+<script src="hours.js"></script>
+</body>
+</html>

@@ -6,6 +6,7 @@ const PAGES = [
   { file: 'roadmap.html',    label: '4-Year Roadmap' },
   { file: 'courses.html',    label: 'Courses' },
   { file: 'experience.html', label: 'Shadow & Serve' },
+  { file: 'hours.html',      label: 'My Hours' },
   { file: 'apply.html',      label: 'DAT & Apply' },
   { file: 'money.html',      label: 'Paying for It' },
   { file: 'gapyear.html',    label: 'Gap Year' },
@@ -22,7 +23,7 @@ const PAGES = [
   header.innerHTML = `
     <div class="nav-wrap">
       <a class="logo" href="index.html"><img class="logo-img" src="images/logo-header.png" alt="" width="42" height="42"> W&amp;L Pre-Dental</a>
-      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <button class="menu-btn" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="images/icons.svg#i-menu-2"/></svg></button>
       <nav class="nav-links">
         ${PAGES.map(p => `<a href="${p.file}" class="${p.file === PAGES[idx].file ? 'active' : ''}">${p.label}</a>`).join('')}
       </nav>
@@ -45,7 +46,7 @@ const PAGES = [
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
   footer.innerHTML = `
-    <div>🦷 <strong>W&amp;L Pre-Dental Club</strong> · Washington and Lee University · Lexington, VA</div>
+    <div><img src="images/logo-header.png" alt="" width="22" height="22" style="vertical-align:-5px;border-radius:50%"> <strong>W&amp;L Pre-Dental Club</strong> · Washington and Lee University · Lexington, VA</div>
     <div style="margin-top:.5rem">
       <a href="https://www.adea.org/" target="_blank" rel="noopener">ADEA</a> ·
       <a href="https://www.ada.org/education/testing/dental-admission-test" target="_blank" rel="noopener">DAT</a> ·
@@ -54,6 +55,11 @@ const PAGES = [
     </div>
     <div class="small">Student-run. This site is not official university advising. Always check requirements with each dental school.</div>`;
   document.body.append(footer);
+
+  // Flossi helper on every page
+  const fl = document.createElement('script');
+  fl.src = 'flossi.js';
+  document.body.append(fl);
 
   // Year tabs (roadmap page)
   document.querySelectorAll('.year-tabs button').forEach(btn => {
@@ -84,7 +90,7 @@ function buildPlan(e, fromSaved = false) {
   const add = (text, why, urgent = false, link = null) => tasks.push({ text, why, urgent, link });
 
   if (y <= 2) add('Meet Brittany Carr, W&L\'s pre-health advisor', 'Elrod Commons 306 · bcarr@wlu.edu. She can help you map out your courses.', false, 'experience.html');
-  add('Keep an hours log (date, place, supervisor, hours)', 'AADSAS asks for exact hours and contacts, and it\'s hard to remember them later.');
+  add('Keep an hours log (date, place, supervisor, hours)', 'AADSAS asks for exact hours and contacts, and it\'s hard to remember them later. Use the My Hours page.', false, 'hours.html');
 
   // Courses (W&L course numbers from club members)
   if (prereqs === 'none') {
