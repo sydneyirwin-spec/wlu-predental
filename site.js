@@ -43,6 +43,8 @@ const PAGES = [
   }
 
   // Footer
+  // Change this date whenever you review or update the site's facts (fees, dates, links).
+  const LAST_UPDATED = 'December 16, 2026';
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
   footer.innerHTML = `
@@ -53,12 +55,13 @@ const PAGES = [
       <a href="https://www.wlu.edu/profile/carr-brittany" target="_blank" rel="noopener">W&amp;L Pre-Health Advising</a> ·
       <a href="contact.html">Contact the club</a>
     </div>
-    <div class="small">Student-run. This site is not official university advising. Always check requirements with each dental school.</div>`;
+    <div class="small">Student-run. This site is not official university advising. Always check requirements with each dental school.</div>
+    <div class="small">Last updated ${LAST_UPDATED}. Fees and dates change every year, so confirm them on the official pages.</div>`;
   document.body.append(footer);
 
   // Flossi helper on every page
   const fl = document.createElement('script');
-  fl.src = 'flossi.js?v=20261217';
+  fl.src = 'flossi.js?v=20261216b';
   document.body.append(fl);
 
   // Year tabs (roadmap page)
