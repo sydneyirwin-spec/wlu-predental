@@ -49,6 +49,10 @@ a { color: var(--violet); }
   .nav-links { display: none; width: 100%; flex-direction: column; }
   .nav-links.open { display: flex; }
 }
+@media (max-width: 400px) {
+  .logo { font-size: .95rem; gap: .4rem; }
+  .logo-img { width: 36px; height: 36px; }
+}
 
 /* ---------- Hero ---------- */
 .hero {

@@ -108,7 +108,7 @@
         <input type="text" maxlength="200" placeholder="Ask a question…" aria-label="Ask Flossi a question">
         <button type="submit" aria-label="Send">${ico('send')}</button>
       </form>
-      <div class="flossi-fine">Answers come from this website. Not official advising. Nothing you type leaves your browser.</div>
+      <div class="flossi-fine">Flossi knows the common questions, not everything. Answers come from this website. Not official advising. Nothing you type leaves your browser.</div>
     </section>`;
   document.body.append(root);
 
