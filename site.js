@@ -58,7 +58,7 @@ const PAGES = [
 
   // Flossi helper on every page
   const fl = document.createElement('script');
-  fl.src = 'flossi.js';
+  fl.src = 'flossi.js?v=20261217';
   document.body.append(fl);
 
   // Year tabs (roadmap page)
